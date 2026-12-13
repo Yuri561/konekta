@@ -1,3 +1,5 @@
+import InstallAppButton from "../pwa/InstallAppButton";
+import type { AuthMode } from "../auth/AuthModal";
 import { useState } from "react";
 import { Heart, LayoutDashboard, Menu, Search, ShoppingBag, X } from "lucide-react";
 import brandLogo from "../../assets/logo-reference.webp";
@@ -5,6 +7,7 @@ import type { Page } from "../../types";
 import { useMarketplace } from "../../context/MarketplaceContext";
 
 interface Props {
+  onAuth: (mode: AuthMode) => void;
   page: Page;
   navigate: (page: Page) => void;
   search: string;
@@ -19,7 +22,7 @@ const links: { page: Page; name: string }[] = [
   { page: "dashboard", name: "Dashboard" },
 ];
 
-export default function Header({ page, navigate, search, onSearch }: Props) {
+export default function Header({ page, navigate, search, onSearch, onAuth }: Props) {
   const [menuOpen, setMenuOpen] = useState(false);
   const { favorites, cart } = useMarketplace();
   const cartCount = cart.reduce((count, item) => count + item.quantity, 0);
@@ -51,6 +54,9 @@ export default function Header({ page, navigate, search, onSearch }: Props) {
         </form>
 
         <div className="header-actions">
+          <InstallAppButton />
+          <button className="header-auth" onClick={() => onAuth("login")}>Konekte</button>
+          <button className="header-auth header-register" onClick={() => onAuth("register")}>Enskri</button>
           <button className="icon-button desktop-icon" onClick={() => go("favorites")} aria-label="Favori">
             <Heart size={21} />{favorites.length > 0 && <b>{favorites.length}</b>}
           </button>
@@ -67,6 +73,8 @@ export default function Header({ page, navigate, search, onSearch }: Props) {
       {menuOpen && (
         <nav className="mobile-menu" aria-label="Navigasyon mobil">
           {links.map((link) => <button key={link.page} onClick={() => go(link.page)}>{link.name}</button>)}
+          <button onClick={() => { setMenuOpen(false); onAuth("login"); }}>Konekte</button>
+          <button onClick={() => { setMenuOpen(false); onAuth("register"); }}>Enskri</button>
           <button onClick={() => go("favorites")}>Favori ({favorites.length})</button>
           <button onClick={() => go("cart")}>Panye ({cartCount})</button>
         </nav>

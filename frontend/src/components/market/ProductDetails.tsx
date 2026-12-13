@@ -39,7 +39,7 @@ export default function ProductDetails({ product, vendor, onBack, onVendor }: Pr
             <button className={`favorite-button large ${favorites.includes(product.id) ? "selected" : ""}`} onClick={() => toggleFavorite(product.id)} aria-label="Favori"><Heart fill={favorites.includes(product.id) ? "currentColor" : "none"} /></button>
           </div>
           <button className="whatsapp-button wide" disabled={!contactReady} onClick={() => vendor && openWhatsApp(vendor.phone, message)}><MessageCircle size={20} /> {contactReady ? "Ekri vandè a sou WhatsApp" : "WhatsApp poko disponib"}</button>
-          {!contactReady && <p className="helper-text">Vandè demonstrasyon sa a poko bay yon nimewo WhatsApp. Nou pa envante nimewo kontak.</p>}
+          {!contactReady && <p className="helper-text">Vandè a poko aktive kontak WhatsApp li.</p>}
         </div>
       </div>
     </section>

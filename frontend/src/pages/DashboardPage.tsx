@@ -67,7 +67,7 @@ export default function DashboardPage({ navigate, onProduct, onVendor }: Props) 
       <div className="container dashboard-body">
         <div className="dashboard-topline">
           <div><span className="eyebrow">REZIME BOUTIK LA</span><h2>Tablo kontwòl mwen</h2></div>
-          <span className="dashboard-demo-pill"><CircleAlert size={15} /> Done demonstrasyon lokal</span>
+          <span className="dashboard-demo-pill"><CircleAlert size={15} /> Done biznis ou</span>
         </div>
         <div className="dashboard-stats">
           {stats.map(({ label, value, icon: Icon, detail, tone }) => (
@@ -129,7 +129,7 @@ export default function DashboardPage({ navigate, onProduct, onVendor }: Props) 
               <div><strong>{hasWhatsApp ? "WhatsApp pare" : "WhatsApp poko aktive"}</strong><small>{hasWhatsApp ? shop?.phone : "Ajoute yon nimewo avèk endikatif peyi a (+509)."}</small></div>
             </div>
             {hasWhatsApp && shop ? <a className="dashboard-whatsapp-link" href={whatsappLink(shop.phone, `Bonjou ${shop.name}, mwen ta renmen jwenn plis enfòmasyon.`) ?? "#"} target="_blank" rel="noopener noreferrer"><MessageCircle size={18}/> Teste lyen WhatsApp la <ExternalLink size={16}/></a> : <button className="dashboard-whatsapp-link" onClick={() => navigate("sell")}><Plus size={18}/> Ajoute nimewo WhatsApp</button>}
-            <div className="dashboard-privacy"><ShieldCheck size={19}/><span>Pa gen peman ni mesaj k ap pase atravè KONEKTA nan demonstrasyon sa a. Se vandè ak kliyan ki kominike dirèkteman.</span></div>
+            <div className="dashboard-privacy"><ShieldCheck size={19}/><span>Kliyan yo ka kontakte w dirèkteman sou WhatsApp. Pa janm pataje modpas ou ni enfòmasyon bankè w.</span></div>
           </section>
         </div>
       </div>

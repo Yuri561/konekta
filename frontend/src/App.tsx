@@ -1,3 +1,5 @@
+import AuthModal, { type AuthMode } from "./components/auth/AuthModal";
+import PageLoader from "./components/ui/PageLoader";
 import { useEffect, useState } from "react";
 import Header from "./components/layout/Header";
 import Footer from "./components/layout/Footer";
@@ -15,6 +17,8 @@ import type { CategoryId, Page } from "./types";
 
 export default function App() {
   const [page, setPage] = useState<Page>("home");
+  const [authMode, setAuthMode] = useState<AuthMode | null>(null);
+  const [loading, setLoading] = useState(false);
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState<CategoryId | "all">("all");
   const [selectedVendor, setSelectedVendor] = useState<string | null>(null);
@@ -24,6 +28,7 @@ export default function App() {
   const product = products.find((item) => item.id === selectedProduct);
 
   function navigate(nextPage: Page) {
+    setLoading(true);
     setPage(nextPage);
     setSelectedVendor(null);
     setSelectedProduct(null);
@@ -48,10 +53,13 @@ export default function App() {
   }
 
   useEffect(() => { document.title = "KONEKTA — Ayiti ak dyaspora a"; }, []);
+  useEffect(() => { if (!loading) return; const timeout = window.setTimeout(() => setLoading(false), 320); return () => window.clearTimeout(timeout); }, [loading, page]);
 
   return (
     <div className="app-shell">
-      <Header page={page} navigate={navigate} search={search} onSearch={setSearch} />
+      <Header page={page} navigate={navigate} search={search} onSearch={setSearch} onAuth={setAuthMode} />
+      {loading && <PageLoader />}
+      <AuthModal mode={authMode} onModeChange={setAuthMode} />
       <main id="main-content">
         {product ? (
           <ProductDetails product={product} vendor={vendors.find((item) => item.id === product.vendorId)} onBack={() => setSelectedProduct(null)} onVendor={showVendor} />

@@ -20,7 +20,7 @@ export default function Hero({ onExplore, onSell, onCategory }: Props) {
         <div className="hero-copy">
           <div className="eyebrow">🇭🇹 AYITI + DYASPORA · YON SÈL PLATFÒM</div>
           <h1>Yon gwo mache dijital pou <em>tout moun!</em></h1>
-          <p className="hero-lead">Konekta se plis pase yon sitweb. Se yon pon ant moun, biznis, produi, sevis ak opotinite, pou on Ayiti ki pi pwospe.</p>
+          <p className="hero-lead">Dekouvri pwodui ak sèvis, kontakte vandè yo, epi fè biznis pi fasil, pi rapid.</p>
           <p className="hero-tagline">Konekte moun. Devlope biznis. Kreye opòtinite.</p>
           <div className="hero-mini-categories">
             {categories.map((category, index) => {
@@ -43,10 +43,10 @@ export default function Hero({ onExplore, onSell, onCategory }: Props) {
             <button className="secondary-button" onClick={onSell}>Antre sou KONEKTA <Store size={18} /></button>
           </div>
         </div>
-        <div className="hero-visual ">
+        <div className="hero-visual">
           <div className="hero-visual-glow" />
-          <img className="hero-visual-image" src={heroPeople} alt="Antreprenè, kiltivatè ak pwofesyonèl ayisyen avèk KONEKTA sou òdinatè ak telefòn" />
-          <div className="hero-floating-note">Ayiti ak Dyaspora a,<br /><strong>ansanm sou menm platfòm!</strong></div>
+          <img src={heroPeople} alt="Antreprenè, kiltivatè ak pwofesyonèl ayisyen avèk KONEKTA sou òdinatè ak telefòn" />
+          {/* <div className="hero-floating-note">Ayiti ak Dyaspora a,<br /><strong>ansanm sou menm platfòm!</strong></div> */}
           <span className="hero-dot one" /><span className="hero-dot two" />
         </div>
       </div>

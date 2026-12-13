@@ -4,7 +4,7 @@ import type { CategoryId } from "../../types";
 import SectionHeading from "../ui/SectionHeading";
 
 const icons = [Leaf, Shirt, BriefcaseBusiness, Palette, Flower2, Utensils];
-// categories are ordered by popularity, so we can use the index to get the right icon for each category.
+
 export default function CategoryGrid({ onChoose }: { onChoose: (id: CategoryId) => void }) {
   return (
     <section className="section container" id="categories">

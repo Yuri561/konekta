@@ -1,13 +1,13 @@
-import agriculture from "../assets/agriculture.webp";
-import fashion from "../assets/fashion.webp";
-import services from "../assets/services.webp";
-import crafts from "../assets/crafts.webp";
-import beauty from "../assets/beauty.webp";
-import food from "../assets/food.webp";
-import coffee from "../assets/coffee.webp";
-import bag from "../assets/bag.webp";
-import shirt from "../assets/shirt.webp";
-import mango from "../assets/mango.webp";
+import agriculture from "../assets/agriculture-new.webp";
+import fashion from "../assets/commerce-new.webp";
+import services from "../assets/services-new.webp";
+import crafts from "../assets/crafts-new.webp";
+import beauty from "../assets/beauty-new.webp";
+import food from "../assets/food-new.webp";
+import coffeeImage from "../assets/coffee.webp";
+import bagImage from "../assets/bag.webp";
+import shirtImage from "../assets/shirt.webp";
+import mangoImage from "../assets/mango.webp";
 import type { Category, Product, Vendor } from "../types";
 
 export const categories: Category[] = [
@@ -19,24 +19,55 @@ export const categories: Category[] = [
   { id: "food", title: "Manje & Pwodui Lakay", detail: "Manje, konfiti ak kafe", image: food, color: "#e74a31" },
 ];
 
-// These are fictional sample storefronts. Numbers intentionally blank until real vendors provide them.
+// These six example storefronts are fictional. Replace them with registered businesses.
+// Phone numbers are blank intentionally: no WhatsApp or call button opens a fake number.
 export const starterVendors: Vendor[] = [
-  { id: "jaden-lakay", name: "Jaden Lakay", category: "agriculture", location: "Petyonvil, Lwès", description: "Fwi, legim ak pwodwi agrikòl fre, dirèk nan jaden nou.", phone: "", avatar: agriculture, cover: agriculture, hours: "Lendi–Samdi", isDemo: true },
-  { id: "men-kreyatif", name: "Men Kreyatif", category: "crafts", location: "Jakmèl, Sidès", description: "Atizana ayisyen, sak, panyen ak kreyasyon ki fèt alamen.", phone: "", avatar: bag, cover: crafts, isDemo: true },
-  { id: "moda-lakay", name: "Moda Lakay", category: "commerce", location: "Kap Ayisyen, Nò", description: "Rad ak akseswa pou mete koulè Ayiti nan lavi w.", phone: "", avatar: shirt, cover: fashion, isDemo: true },
-  { id: "bèl-po", name: "Bèl Po", category: "beauty", location: "Dèlma, Lwès", description: "Pwodwi swen natirèl pou po, cheve ak byennèt.", phone: "", avatar: beauty, cover: beauty, isDemo: true },
-  { id: "kafe-lakay", name: "Kafe Lakay", category: "food", location: "Jakmèl, Sidès", description: "Kafe natif ak pwodwi lokal ki pote bon gou lakay.", phone: "", avatar: coffee, cover: food, isDemo: true },
-  { id: "nexa-studio", name: "Nexa Studio", category: "services", location: "Pòtoprens, Lwès", description: "Sèvis kreyatif ak solisyon dijital pou antreprenè.", phone: "", avatar: services, cover: services, isDemo: true },
+  {
+    id: "example-jaden-lakay", name: "Jaden Lakay", category: "agriculture",
+    location: "Petyonvil, Lwès", description: "Yon egzanp paj pou pwodui agrikòl: bannann, mango, zaboka ak legim.",
+    phone: "", avatar: agriculture, cover: agriculture, isDemo: true,
+  },
+  {
+    id: "example-moda-kreyol", name: "Moda Kreyòl", category: "commerce",
+    location: "Pòtoprens, Lwès", description: "Egzanp boutik rad, akseswa, ak mòd ayisyen.",
+    phone: "", avatar: fashion, cover: fashion, isDemo: true,
+  },
+  {
+    id: "example-sevis-plus", name: "Sèvis Plus", category: "services",
+    location: "Kafou, Lwès", description: "Egzanp pwofil yon teknisyen pou reparasyon ak enstalasyon.",
+    phone: "", avatar: services, cover: services, isDemo: true,
+  },
+  {
+    id: "example-atizana-lakay", name: "Atizana Lakay", category: "crafts",
+    location: "Jakmèl, Sidès", description: "Egzanp kreyasyon atizanal tankou panyen, sak ak dekorasyon.",
+    phone: "", avatar: crafts, cover: crafts, isDemo: true,
+  },
+  {
+    id: "example-bote-natirel", name: "Bote Natirèl", category: "beauty",
+    location: "Delma, Lwès", description: "Egzanp pwodwi swen po ak cheve, savon, ak lwil natirèl.",
+    phone: "", avatar: beauty, cover: beauty, isDemo: true,
+  },
+  {
+    id: "example-gou-lakay", name: "Gou Lakay", category: "food",
+    location: "Okap, Nò", description: "Egzanp pwodwi lokal tankou kafe, konfiti ak ti goute.",
+    phone: "", avatar: food, cover: food, isDemo: true,
+  },
 ];
 
+// Illustrative prices only. They do not represent real seller offers.
 export const starterProducts: Product[] = [
-  { id: "kafe-001", name: "Kafe Ayisyen 100% Natif", price: 12, category: "food", vendorId: "kafe-lakay", description: "Kafe ayisyen ak bon sant, ideyal pou chak maten.", images: [coffee], badge: "Pi popilè", createdAt: 1 },
-  { id: "sak-002", name: "Sak Atizana Ayisyen", price: 28, category: "crafts", vendorId: "men-kreyatif", description: "Sak kolore ki fèt alamen avèk anpil swen.", images: [bag], badge: "Fèt alamen", createdAt: 2 },
-  { id: "chemiz-003", name: "Chemiz Ayisyen Brode", price: 35, category: "commerce", vendorId: "moda-lakay", description: "Chemiz brode ki pote élégans ak fyète lokal.", images: [shirt], createdAt: 3 },
-  { id: "konfiti-004", name: "Konfiti Mango Lakay", price: 7.5, category: "food", vendorId: "kafe-lakay", description: "Konfiti mango pou manje ak pen, kasav, oswa kòm kado.", images: [mango], badge: "Lokal", createdAt: 4 },
-  { id: "panye-005", name: "Panye Fwi & Legim Fre", price: 19, category: "agriculture", vendorId: "jaden-lakay", description: "Yon bèl seleksyon fwi ak legim sezon an.", images: [agriculture], createdAt: 5 },
-  { id: "swen-006", name: "Set Swen Natirèl", price: 22, category: "beauty", vendorId: "bèl-po", description: "Pwodwi swen po ak cheve nan yon sèl set.", images: [beauty], createdAt: 6 },
-  { id: "service-007", name: "Konsepsyon Logo Biznis", price: 45, category: "services", vendorId: "nexa-studio", description: "Sèvis konsepsyon vizyèl pou pwojè w.", images: [services], createdAt: 7 },
+  { id: "example-p-01", name: "Panyen fwi ak legim", price: 15, category: "agriculture", vendorId: "example-jaden-lakay", description: "Egzanp pake pwodui lokal fre.", images: [agriculture], badge: "Egzanp", createdAt: 1000 },
+  { id: "example-p-02", name: "Bannann vèt lokal", price: 4, category: "agriculture", vendorId: "example-jaden-lakay", description: "Egzanp pwodwi rekòt lokal.", images: [agriculture], badge: "Egzanp", createdAt: 1001 },
+  { id: "example-p-03", name: "Rad ak akseswa", price: 24, category: "commerce", vendorId: "example-moda-kreyol", description: "Egzanp koleksyon rad ak akseswa.", images: [fashion], badge: "Egzanp", createdAt: 1002 },
+  { id: "example-p-04", name: "Chemiz brode", price: 32, category: "commerce", vendorId: "example-moda-kreyol", description: "Egzanp chemiz ayisyen ak brode.", images: [shirtImage], badge: "Egzanp", createdAt: 1003 },
+  { id: "example-p-05", name: "Sèvis reparasyon", price: 35, category: "services", vendorId: "example-sevis-plus", description: "Egzanp sèvis depanaj ak antretyen; pri a se ilistrasyon.", images: [services], badge: "Egzanp", createdAt: 1004 },
+  { id: "example-p-06", name: "Enstalasyon teknik", price: 50, category: "services", vendorId: "example-sevis-plus", description: "Egzanp sèvis enstalasyon ekipman.", images: [services], badge: "Egzanp", createdAt: 1005 },
+  { id: "example-p-07", name: "Sak atizana", price: 28, category: "crafts", vendorId: "example-atizana-lakay", description: "Egzanp sak ki fèt ak materyèl natirèl.", images: [bagImage, crafts], badge: "Egzanp", createdAt: 1006 },
+  { id: "example-p-08", name: "Panyen dekoratif", price: 20, category: "crafts", vendorId: "example-atizana-lakay", description: "Egzanp panyen ak atizana lokal.", images: [crafts], badge: "Egzanp", createdAt: 1007 },
+  { id: "example-p-09", name: "Set swen natirèl", price: 22, category: "beauty", vendorId: "example-bote-natirel", description: "Egzanp set savon, lwil ak krèm.", images: [beauty], badge: "Egzanp", createdAt: 1008 },
+  { id: "example-p-10", name: "Lwil pou cheve", price: 12, category: "beauty", vendorId: "example-bote-natirel", description: "Egzanp pwodwi swen cheve.", images: [beauty], badge: "Egzanp", createdAt: 1009 },
+  { id: "example-p-11", name: "Kafe ayisyen", price: 12, category: "food", vendorId: "example-gou-lakay", description: "Egzanp yon pake kafe lokal.", images: [coffeeImage, food], badge: "Egzanp", createdAt: 1010 },
+  { id: "example-p-12", name: "Konfiti mango", price: 7.5, category: "food", vendorId: "example-gou-lakay", description: "Egzanp konfiti mango atizanal.", images: [mangoImage, food], badge: "Egzanp", createdAt: 1011 },
 ];
 
 export function categoryTitle(id: string): string {

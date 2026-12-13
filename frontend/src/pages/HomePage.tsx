@@ -27,11 +27,11 @@ export default function HomePage({ onExplore, onSell, onCategory, onProduct, onV
       <CategoryGrid onChoose={onCategory} />
       <section className="section container">
         <SectionHeading title="Pwodui an vedèt sou KONEKTA" subtitle="Bèl dekouvèt, gwo talan, bon pri." action="Wè plis pwodui" onAction={onExplore} />
-        <ProductGrid products={products.slice(0, 6)} vendors={vendors} onProduct={onProduct} onVendor={onVendor} />
+        {products.length ? <ProductGrid products={products.slice(0, 6)} vendors={vendors} onProduct={onProduct} onVendor={onVendor} /> : <div className="launch-empty"><strong>Premye pwodwi yo ap vini!</strong><p>Ou gen yon biznis? Pibliye premye pwodwi w sou KONEKTA.</p><button className="primary-button" onClick={onSell}>Mete pwodwi w sou KONEKTA <ArrowRight size={17} /></button></div>}
       </section>
       <section className="section container">
         <SectionHeading title="Kontakte vandè yo" subtitle="Dekouvri biznis lokal epi kontakte pwopriyetè yo dirèkteman." action="Wè tout vandè yo" onAction={onAllVendors} />
-        <div className="vendors-grid">{vendors.slice(0, 4).map((vendor) => <VendorCard key={vendor.id} vendor={vendor} onProfile={onVendor} />)}</div>
+        {vendors.length ? <div className="vendors-grid">{vendors.slice(0, 4).map((vendor) => <VendorCard key={vendor.id} vendor={vendor} onProfile={onVendor} />)}</div> : <div className="launch-empty"><strong>Vin premye biznis ki sou KONEKTA.</strong><p>Kreye paj biznis ou, ajoute foto ak WhatsApp, epi montre sèvis ou bay kliyan.</p><button className="secondary-button" onClick={onSell}>Enskri biznis mwen</button></div>}
       </section>
       <Benefits />
       <VisionSection onSell={onSell} onExplore={onExplore} />

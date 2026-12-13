@@ -26,6 +26,15 @@ type MarketplaceValue = {
 
 const MarketplaceContext = createContext<MarketplaceValue | null>(null);
 
+const showExamples = import.meta.env.VITE_SHOW_EXAMPLE_LISTINGS !== "false";
+
+function initialCatalog<T extends { id: string }>(key: string, samples: T[]): T[] {
+  // Keep real listings already saved in this browser; add examples only when enabled.
+  const saved = stored<T[]>(key, []);
+  const real = saved.filter((item) => !item.id.startsWith("example-"));
+  return showExamples ? [...real, ...samples] : real;
+}
+
 function stored<T>(key: string, fallback: T): T {
   try {
     const value = localStorage.getItem(key);
@@ -36,19 +45,19 @@ function stored<T>(key: string, fallback: T): T {
 }
 
 export function MarketplaceProvider({ children }: { children: ReactNode }) {
-  const [products, setProducts] = useState<Product[]>(() => stored("konekta.products.v6", starterProducts));
-  const [vendors, setVendors] = useState<Vendor[]>(() => stored("konekta.vendors.v6", starterVendors));
-  const [favorites, setFavorites] = useState<string[]>(() => stored("konekta.favorites.v6", []));
-  const [cart, setCart] = useState<CartLine[]>(() => stored("konekta.cart.v6", []));
-  const [myVendorId, setMyVendorId] = useState<string | null>(() => stored("konekta.owner.v6", null));
+  const [products, setProducts] = useState<Product[]>(() => initialCatalog("konekta.products.live.v1", starterProducts));
+  const [vendors, setVendors] = useState<Vendor[]>(() => initialCatalog("konekta.vendors.live.v1", starterVendors));
+  const [favorites, setFavorites] = useState<string[]>(() => stored("konekta.favorites.live.v1", []));
+  const [cart, setCart] = useState<CartLine[]>(() => stored("konekta.cart.live.v1", []));
+  const [myVendorId, setMyVendorId] = useState<string | null>(() => stored("konekta.owner.live.v1", null));
 
   useEffect(() => {
     try {
-      localStorage.setItem("konekta.products.v6", JSON.stringify(products));
-      localStorage.setItem("konekta.vendors.v6", JSON.stringify(vendors));
-      localStorage.setItem("konekta.favorites.v6", JSON.stringify(favorites));
-      localStorage.setItem("konekta.cart.v6", JSON.stringify(cart));
-      localStorage.setItem("konekta.owner.v6", JSON.stringify(myVendorId));
+      localStorage.setItem("konekta.products.live.v1", JSON.stringify(products));
+      localStorage.setItem("konekta.vendors.live.v1", JSON.stringify(vendors));
+      localStorage.setItem("konekta.favorites.live.v1", JSON.stringify(favorites));
+      localStorage.setItem("konekta.cart.live.v1", JSON.stringify(cart));
+      localStorage.setItem("konekta.owner.live.v1", JSON.stringify(myVendorId));
     } catch {
       // Browser storage may fill up with uploaded photos; a backend is required for production.
     }

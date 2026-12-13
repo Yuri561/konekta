@@ -82,7 +82,7 @@ export default function SellerPage() {
   return (
     <section className="section container seller-page">
       <div className="page-intro"><span className="eyebrow">ESPAS VANDÈ</span><h1>Fè biznis ou grandi sou KONEKTA</h1><p>Kreye pwofil ou, mete foto pwodui w, epi resevwa kesyon kliyan sou WhatsApp.</p></div>
-      <div className="demo-notice"><CheckCircle2 size={20} /> Mòd demonstrasyon: done ou rete nan navigatè sa a sèlman. Pou yon vrè mache piblik, n ap bezwen konekte yon backend ak koneksyon sekirize.</div>
+      <div className="demo-notice"><CheckCircle2 size={20} /> Kòmanse kreye pwofil biznis ou. Piblikasyon ant aparèy yo ap disponib lè bazdone a konekte.</div>
       {error && <div role="alert" className="form-error">{error}</div>}
       <div className="seller-layout">
         <form className="seller-panel" onSubmit={handleSaveVendor}>

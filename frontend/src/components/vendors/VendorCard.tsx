@@ -16,7 +16,7 @@ export default function VendorCard({ vendor, onProfile }: Props) {
       <div className="vendor-cover"><img src={vendor.cover} alt="" /></div>
       <div className="vendor-card-body">
         <img className="vendor-avatar" src={vendor.avatar} alt="" />
-        <div className="vendor-card-head"><h3>{vendor.name}</h3><span>{categoryTitle(vendor.category)}</span></div>
+        <div className="vendor-card-head"><h3>{vendor.name} {vendor.isDemo && <span className="example-label">Egzanp</span>}</h3><span>{categoryTitle(vendor.category)}</span></div>
         <p className="vendor-place"><MapPin size={15} /> {vendor.location}</p>
         <p className="vendor-description">{vendor.description}</p>
         <button className="vendor-profile-button" onClick={() => onProfile(vendor.id)}>Wè pwofil & pwodwi <ArrowRight size={16} /></button>
