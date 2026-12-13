@@ -2,148 +2,103 @@ import {
   createContext,
   useContext,
   useEffect,
+  useMemo,
   useState,
   type ReactNode,
-} from 'react';
-import { products as seedProducts, sellers as seedSellers } from '../data/catalog';
-import { saveImage } from '../lib/imageStore';
-import { initials } from '../lib/utils';
-import type { NewProduct, Product, Seller } from '../types';
+} from "react";
+import { starterProducts, starterVendors } from "../data/catalog";
+import type { CartLine, Product, Vendor } from "../types";
 
-interface MarketState {
+type MarketplaceValue = {
   products: Product[];
-  sellers: Seller[];
+  vendors: Vendor[];
   favorites: string[];
-  customProducts: Product[];
+  cart: CartLine[];
+  myVendorId: string | null;
   toggleFavorite: (id: string) => void;
-  addListing: (
-    data: Omit<NewProduct, 'image'>,
-    sellerName: string,
-    sellerLocation: string,
-    phone: string,
-    photo: File
-  ) => Promise<void>;
-  removeListing: (id: string) => void;
-}
+  addToCart: (id: string) => void;
+  removeFromCart: (id: string) => void;
+  changeQuantity: (id: string, delta: number) => void;
+  saveVendor: (vendor: Vendor) => void;
+  saveProduct: (product: Product) => void;
+  deleteProduct: (id: string) => void;
+};
 
-const MarketplaceContext = createContext<MarketState | null>(null);
+const MarketplaceContext = createContext<MarketplaceValue | null>(null);
 
-function load<T>(key: string, fallback: T): T {
+function stored<T>(key: string, fallback: T): T {
   try {
-    const raw = localStorage.getItem(key);
-    return raw ? (JSON.parse(raw) as T) : fallback;
+    const value = localStorage.getItem(key);
+    return value ? (JSON.parse(value) as T) : fallback;
   } catch {
     return fallback;
   }
 }
 
 export function MarketplaceProvider({ children }: { children: ReactNode }) {
-  const [customProducts, setCustomProducts] = useState<Product[]>(() =>
-    load('konekta-products', [])
-  );
-  const [customSellers, setCustomSellers] = useState<Seller[]>(() =>
-    load('konekta-sellers', [])
-  );
-  const [favorites, setFavorites] = useState<string[]>(() =>
-    load('konekta-favorites', [])
-  );
+  const [products, setProducts] = useState<Product[]>(() => stored("konekta.products.v6", starterProducts));
+  const [vendors, setVendors] = useState<Vendor[]>(() => stored("konekta.vendors.v6", starterVendors));
+  const [favorites, setFavorites] = useState<string[]>(() => stored("konekta.favorites.v6", []));
+  const [cart, setCart] = useState<CartLine[]>(() => stored("konekta.cart.v6", []));
+  const [myVendorId, setMyVendorId] = useState<string | null>(() => stored("konekta.owner.v6", null));
 
   useEffect(() => {
-    localStorage.setItem('konekta-products', JSON.stringify(customProducts));
-  }, [customProducts]);
+    try {
+      localStorage.setItem("konekta.products.v6", JSON.stringify(products));
+      localStorage.setItem("konekta.vendors.v6", JSON.stringify(vendors));
+      localStorage.setItem("konekta.favorites.v6", JSON.stringify(favorites));
+      localStorage.setItem("konekta.cart.v6", JSON.stringify(cart));
+      localStorage.setItem("konekta.owner.v6", JSON.stringify(myVendorId));
+    } catch {
+      // Browser storage may fill up with uploaded photos; a backend is required for production.
+    }
+  }, [products, vendors, favorites, cart, myVendorId]);
 
-  useEffect(() => {
-    localStorage.setItem('konekta-sellers', JSON.stringify(customSellers));
-  }, [customSellers]);
+  const value = useMemo<MarketplaceValue>(() => ({
+    products,
+    vendors,
+    favorites,
+    cart,
+    myVendorId,
+    toggleFavorite(id) {
+      setFavorites((current) => current.includes(id) ? current.filter((item) => item !== id) : [...current, id]);
+    },
+    addToCart(id) {
+      setCart((current) => {
+        const exists = current.find((item) => item.productId === id);
+        return exists
+          ? current.map((item) => item.productId === id ? { ...item, quantity: item.quantity + 1 } : item)
+          : [...current, { productId: id, quantity: 1 }];
+      });
+    },
+    removeFromCart(id) {
+      setCart((current) => current.filter((item) => item.productId !== id));
+    },
+    changeQuantity(id, delta) {
+      setCart((current) => current.map((item) => item.productId === id ? { ...item, quantity: item.quantity + delta } : item).filter((item) => item.quantity > 0));
+    },
+    saveVendor(vendor) {
+      setVendors((current) => current.some((item) => item.id === vendor.id)
+        ? current.map((item) => item.id === vendor.id ? vendor : item)
+        : [...current, vendor]);
+      setMyVendorId(vendor.id);
+    },
+    saveProduct(product) {
+      setProducts((current) => current.some((item) => item.id === product.id)
+        ? current.map((item) => item.id === product.id ? product : item)
+        : [product, ...current]);
+    },
+    deleteProduct(id) {
+      setProducts((current) => current.filter((item) => item.id !== id));
+      setCart((current) => current.filter((item) => item.productId !== id));
+    },
+  }), [products, vendors, favorites, cart, myVendorId]);
 
-  useEffect(() => {
-    localStorage.setItem('konekta-favorites', JSON.stringify(favorites));
-  }, [favorites]);
-
-  function toggleFavorite(id: string) {
-    setFavorites((previous) =>
-      previous.includes(id)
-        ? previous.filter((item) => item !== id)
-        : [...previous, id]
-    );
-  }
-
-  async function addListing(
-    data: Omit<NewProduct, 'image'>,
-    sellerName: string,
-    sellerLocation: string,
-    phone: string,
-    photo: File
-  ) {
-    // Save the actual photo first. If this fails, do not publish a broken listing.
-    const image = await saveImage(photo);
-    const id = `demo-${crypto.randomUUID()}`;
-    const sellerId = `seller-${id}`;
-
-    setCustomSellers((previous) => [
-      {
-        id: sellerId,
-        name: sellerName.trim(),
-        location: sellerLocation.trim(),
-        avatar: initials(sellerName),
-        cover: image,
-        description: 'Nou kontan pataje pwodwi nou yo sou KONEKTA.',
-        verified: false,
-        whatsapp: phone.trim(),
-        joined: String(new Date().getFullYear()),
-      },
-      ...previous,
-    ]);
-
-    setCustomProducts((previous) => [
-      {
-        ...data,
-        image,
-        id,
-        name: data.name.trim(),
-        sellerId,
-        location: sellerLocation.trim(),
-        featured: false,
-        new: true,
-        rating: 0,
-        reviews: 0,
-      },
-      ...previous,
-    ]);
-  }
-
-  function removeListing(id: string) {
-    const listing = customProducts.find((product) => product.id === id);
-    if (!listing) return;
-    setCustomProducts((previous) => previous.filter((product) => product.id !== id));
-    setCustomSellers((previous) =>
-      previous.filter((seller) => seller.id !== listing.sellerId)
-    );
-    setFavorites((previous) => previous.filter((favorite) => favorite !== id));
-    // Retained image blobs can be cleaned up when backend storage is introduced.
-  }
-
-  return (
-    <MarketplaceContext.Provider
-      value={{
-        products: [...customProducts, ...seedProducts],
-        sellers: [...customSellers, ...seedSellers],
-        customProducts,
-        favorites,
-        toggleFavorite,
-        addListing,
-        removeListing,
-      }}
-    >
-      {children}
-    </MarketplaceContext.Provider>
-  );
+  return <MarketplaceContext.Provider value={value}>{children}</MarketplaceContext.Provider>;
 }
 
-export function useMarketplace() {
-  const context = useContext(MarketplaceContext);
-  if (!context) {
-    throw new Error('useMarketplace must be used inside MarketplaceProvider');
-  }
-  return context;
+export function useMarketplace(): MarketplaceValue {
+  const value = useContext(MarketplaceContext);
+  if (!value) throw new Error("useMarketplace requires MarketplaceProvider");
+  return value;
 }

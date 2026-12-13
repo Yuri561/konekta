@@ -1,9 +1,76 @@
-import {useState} from 'react';
-import {Link,NavLink,useNavigate} from 'react-router-dom';
-import {Heart,Menu,Search,ShoppingBag,Store,X,ArrowUpRight} from 'lucide-react';
-import {useMarketplace} from '../../context/MarketplaceContext';
-import {Button} from '../ui/Button';
-const links=[{to:'/',label:'Akèy'},{to:'/marketplace',label:'Mache a'},{to:'/sellers',label:'Machann yo'},{to:'/services',label:'Sèvis'},{to:'/diaspora',label:'Dyaspora'},{to:'/how-it-works',label:'Kijan li mache'}];
-export function Header(){const [open,setOpen]=useState(false);const [query,setQuery]=useState('');const navigate=useNavigate();const {favorites}=useMarketplace();
-  const submit=(e:React.FormEvent)=>{e.preventDefault();navigate(`/marketplace?q=${encodeURIComponent(query)}`);setOpen(false)};
-  return <><div className="bg-deep px-4 py-2 text-center text-[11px] font-bold tracking-wide text-white sm:text-xs">🇭🇹 Ayiti ak mond lan, yon sèl mache! <span className="ml-2 text-lime">Dekouvri talan lokal yo ✦</span></div><header className="sticky top-0 z-40 border-b border-gray-100 bg-white/95 backdrop-blur-lg"><div className="mx-auto flex h-[76px] max-w-7xl items-center justify-between gap-4 px-5 lg:px-8"><Link to="/" className="group flex shrink-0 items-center gap-2"><span className="grid h-10 w-10 place-items-center rounded-xl bg-forest text-lime"><ShoppingBag size={21} strokeWidth={2.7}/></span><span className="font-display text-xl font-extrabold tracking-[-.07em] text-forest">KONEKTA<span className="text-[#E1A646]">.</span></span></Link><nav className="hidden items-center gap-7 lg:flex">{links.map(l=><NavLink key={l.to} to={l.to} end={l.to==='/'} className={({isActive})=>`text-sm font-semibold transition hover:text-forest ${isActive?'text-forest':'text-[#7B8881]'}`}>{l.label}</NavLink>)}</nav><form onSubmit={submit} className="hidden max-w-[250px] flex-1 items-center gap-2 rounded-full border border-gray-100 bg-[#F6F8F6] px-4 py-2.5 md:flex"><Search className="text-muted" size={17}/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Chèche pwodwi..." className="w-full bg-transparent text-sm outline-none placeholder:text-[#9AA6A0]"/></form><div className="flex items-center gap-2"><Link to="/favorites" aria-label="Favori" className="relative rounded-full p-2.5 text-forest hover:bg-mint"><Heart size={21}/>{favorites.length>0&&<span className="absolute right-0 top-0 grid h-4 min-w-4 place-items-center rounded-full bg-[#DFA74F] px-1 text-[10px] font-bold text-white">{favorites.length}</span>}</Link><Link to="/dashboard" className="hidden sm:block"><Button className="!px-4 !py-2.5"><Store size={16}/> Vann sou KONEKTA <ArrowUpRight size={14}/></Button></Link><button className="rounded-full p-2 text-forest lg:hidden" onClick={()=>setOpen(v=>!v)} aria-label="Menu">{open?<X/>:<Menu/>}</button></div></div>{open&&<div className="border-t border-gray-100 bg-white px-5 pb-6 pt-4 lg:hidden"><form onSubmit={submit} className="mb-4 flex items-center gap-2 rounded-xl bg-gray-50 px-3 py-3"><Search size={18}/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Chèche pwodwi..." className="w-full bg-transparent outline-none"/></form>{[...links,{to:'/dashboard',label:'Vann sou KONEKTA'}].map(l=><Link key={l.to} onClick={()=>setOpen(false)} to={l.to} className="block rounded-xl px-2 py-3 text-sm font-bold text-forest hover:bg-mint">{l.label}</Link>)}</div>}</header></>}
+import { useState } from "react";
+import { Heart, LayoutDashboard, Menu, Search, ShoppingBag, X } from "lucide-react";
+import brandLogo from "../../assets/logo-reference.webp";
+import type { Page } from "../../types";
+import { useMarketplace } from "../../context/MarketplaceContext";
+
+interface Props {
+  page: Page;
+  navigate: (page: Page) => void;
+  search: string;
+  onSearch: (value: string) => void;
+}
+
+const links: { page: Page; name: string }[] = [
+  { page: "home", name: "Kay" },
+  { page: "market", name: "Mache" },
+  { page: "vendors", name: "Biznis yo" },
+  { page: "sell", name: "Vann sou KONEKTA" },
+  { page: "dashboard", name: "Dashboard" },
+];
+
+export default function Header({ page, navigate, search, onSearch }: Props) {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const { favorites, cart } = useMarketplace();
+  const cartCount = cart.reduce((count, item) => count + item.quantity, 0);
+
+  function go(nextPage: Page) {
+    navigate(nextPage);
+    setMenuOpen(false);
+  }
+
+  return (
+    <header className="site-header">
+      <div className="container header-inner">
+        <button className="logo-button" aria-label="KONEKTA kay" onClick={() => go("home")}>
+          <img src={brandLogo} alt="KONEKTA" />
+        </button>
+
+        <nav className="desktop-nav" aria-label="Navigasyon prensipal">
+          {links.map((link) => (
+            <button key={link.page} className={page === link.page ? "active" : ""} onClick={() => go(link.page)}>
+              {link.name}
+            </button>
+          ))}
+        </nav>
+
+        <form className="header-search" onSubmit={(event) => { event.preventDefault(); go("market"); }}>
+          <Search size={18} />
+          <input aria-label="Chèche" placeholder="Chèche pwodwi oswa vandè..." value={search} onChange={(event) => onSearch(event.target.value)} />
+          <button aria-label="Lanse rechèch" type="submit"><Search size={18} /></button>
+        </form>
+
+        <div className="header-actions">
+          <button className="icon-button desktop-icon" onClick={() => go("favorites")} aria-label="Favori">
+            <Heart size={21} />{favorites.length > 0 && <b>{favorites.length}</b>}
+          </button>
+          <button className="icon-button" onClick={() => go("cart")} aria-label="Panye">
+            <ShoppingBag size={21} />{cartCount > 0 && <b>{cartCount}</b>}
+          </button>
+          <button className="primary-button small desktop-join" onClick={() => go("dashboard")}><LayoutDashboard size={16} /> Dashboard</button>
+          <button className="icon-button menu-toggle" aria-label="Ouvri meni" onClick={() => setMenuOpen((value) => !value)}>
+            {menuOpen ? <X /> : <Menu />}
+          </button>
+        </div>
+      </div>
+
+      {menuOpen && (
+        <nav className="mobile-menu" aria-label="Navigasyon mobil">
+          {links.map((link) => <button key={link.page} onClick={() => go(link.page)}>{link.name}</button>)}
+          <button onClick={() => go("favorites")}>Favori ({favorites.length})</button>
+          <button onClick={() => go("cart")}>Panye ({cartCount})</button>
+        </nav>
+      )}
+    </header>
+  );
+}

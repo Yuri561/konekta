@@ -1,100 +1,64 @@
-# KONEKTA 🇭🇹
+# KONEKTA Elite V7 🇭🇹
 
-**Ayiti ak mond lan, yon sèl mache!**
+Responsive React 18 + TypeScript + Vite marketplace prototype for Haitian merchants, makers, farmers, and service providers.
 
-A modern, responsive React + TypeScript + Tailwind CSS frontend prototype for a Haitian marketplace connecting local entrepreneurs, merchants, farmers, producers, artisans, and service providers with buyers in Haiti and the Haitian diaspora.
-
-## Getting started
-
-Requires Node.js 20+.
+## Start
 
 ```bash
 npm install
 npm run dev
 ```
 
-Open the URL Vite prints (typically `http://localhost:5173`).
+Build with `npm run build`. Node 18+ recommended.
 
-```bash
-npm run build
-npm run preview
+## Sections
+
+- `Kay` — poster-inspired hero, six categories, featured products, vendor profiles, and the KONEKTA vision.
+- `Mache` — product search, sorting, filtering and product details.
+- `Biznis yo` — vendor directory and individual public storefronts.
+- `Dashboard` — local seller overview, product listing, profile checklist and WhatsApp readiness.
+- `Vann sou KONEKTA` — seller profile editor, camera/gallery uploads, product creation and editing.
+- `Favori`, `Panye` — saved items and seller-grouped WhatsApp inquiries.
+
+## Exactly six categories
+
+1. Agrikilti / Pwodwi Lokal
+2. Komès
+3. Sèvis
+4. Atizana
+5. Bote & Swen
+6. Manje & Pwodui Lakay
+
+## WhatsApp contact
+
+Seller phone must be supplied with country code, e.g. `+509XXXXXXXX`. On product pages, vendor pages, and the cart, customers can open WhatsApp with a prefilled inquiry. WhatsApp is responsible for sending the message; KONEKTA does not send it in the background.
+
+## Data limitations / safety
+
+All marketplace state is stored in browser `localStorage`, using the existing `v6` keys to retain prior demo listings when updating on the same origin. The seller dashboard is not a secure admin area and does not claim to measure real orders, revenue or visits. Sample stores are fictional; their contact numbers are intentionally empty. For launch, add login/auth, database/media storage, verified vendor contact info, image upload rules, moderation, and privacy controls.
+
+Product prices and stats in this demo are illustrative. The original project uses USD for displayed pricing.
+
+## Folder layout
+
 ```
-
-## What is included
-
-- **Home:** editorial landing page, category directory, products, services, featured sellers, and diaspora feature
-- **Marketplace:** product search, category filters, sorting, favorites, and product details
-- **Services:** standalone service directory with filters and demo service listing form
-- **Sellers:** searchable seller discovery and storefront details
-- **Diaspora:** a dedicated path for overseas visitors to discover Haitian sellers and products
-- **Seller demo dashboard:** create a sample product listing with business information and WhatsApp contact
-- **Roadmap:** clearly indicates what is currently implemented versus what is planned for later
-- **About, How It Works, and Favorites**
-
-## Code organization
-
-```text
 src/
+  assets/                bundled imagery
   components/
-    layout/          Header, Footer, Layout
-    marketplace/     ProductCard, SellerCard
-    services/        ServiceCard
-    ui/              Reusable buttons/headings
-  context/           MarketplaceContext.tsx
-  data/              catalog.ts, services.ts
-  lib/               utils.ts
-  pages/             Independent routed pages
-  types/             Product, seller types
-  App.tsx            Route definitions
-  styles.css         Tailwind layers and global styles
+    home/                Hero, CategoryGrid, Benefits, VisionSection
+    layout/              Header, Footer
+    market/              ProductCard, ProductGrid, ProductDetails
+    vendors/             VendorCard, VendorProfile
+    ui/                  SectionHeading
+  context/               MarketplaceContext
+  data/                  catalog
+  pages/                 Home, Market, Vendors, Seller, Dashboard, Cart
+  types/                 TypeScript types
+  utils/                 image and WhatsApp helpers
+  App.tsx
+  styles.css
 ```
 
-## Important demo limitations
+## Testing
 
-- Sample vendors, product reviews, and badges are **placeholder data**, not verified marketplace activity.
-- Newly created product/service listings and favorites are stored in **localStorage only**. They do not sync across users, devices, or browsers.
-- WhatsApp inquiry links are live. Demo records with no seller phone number open a prefilled message that the visitor can share manually.
-- **No** real user accounts, seller verification, payment holding, checkout, order management, or delivery integration exists in this frontend.
-- **No** claim of shipping internationally is made. Actual exporting requires real shipping partners and compliance checks.
-- Prices for sample products are illustrative and displayed in USD. These are not real marketplace offers.
-- Photos reference remote Unsplash URLs and require network access to load.
-
-## Next recommended backend phase
-
-1. FastAPI + PostgreSQL API, seller and buyer accounts with proper access controls.
-2. Product/service CRUD tied to authenticated seller identities.
-3. Image uploads to a storage provider, content moderation and reporting.
-4. Seller verification and trust workflows.
-5. Research local payment providers, fulfillment and compliance before adding payment or international shipping features.
-
-This frontend prioritizes the competition pitch: start with visibility and WhatsApp-based connection, then grow in phases toward a marketplace serving Haiti and the diaspora.
-
-## V3 — Foto soti nan galri / Photo picker
-
-- `/dashboard`: choose an image from your phone gallery or computer using the photo upload field, review its preview, and publish a demo product. Product images are saved as `Blob`s in **IndexedDB**, while product metadata is kept in localStorage.
-- `/services`: optional photo picker for new service listings; the original example image is used when no photo is provided.
-- `src/components/uploads/ImageUpload.tsx`: reusable file-selection, preview, replace and remove control, including file type validation and an 8 MB size limit.
-- `src/components/uploads/StoredImage.tsx`: loads IndexedDB photos into product cards, details pages, service cards and seller profiles, including after a page refresh.
-- `src/lib/imageStore.ts`: the photo storage boundary; swap it for your FastAPI/S3/Supabase upload integration later.
-- The dashboard now displays demo listing totals and allows users to remove locally created products.
-
-**Important:** this is still frontend-only. Photos and listings are **not uploaded to a server**, synchronized to other devices, backed up, moderated, or accessible to other customers. Clearing browser site data removes the demo data. Avoid using sensitive/private photos. In private browsing, local storage may not persist.
-
-### Install
-
-```powershell
-npm install
-npm run dev
-npm run build
-```
-
-Keep the Vercel root directory set to the folder containing `package.json` and `vercel.json`.
-
-### Readable source formatting
-
-```powershell
-npm install
-npm run format
-```
-
-`npm run format` formats **every** existing legacy TSX page and component with Prettier, not only the new pages. The V3 upload components are already written as readable multiline code.
+The source TS/TSX files were syntax-checked. An actual `npm run build` could not run in the packaging environment because the npm cache did not contain all required packages. Install dependencies with normal network access and then run the build locally.

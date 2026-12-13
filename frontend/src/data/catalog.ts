@@ -1,32 +1,44 @@
-import type { Category, Product, Seller } from '../types';
-export const images = {
-  hero:'https://images.unsplash.com/photo-1542838132-92c53300491e?w=1400&q=85',
-  basket:'https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=900&q=85',
-  craft:'https://images.unsplash.com/photo-1493106641515-6b5631de4bb9?w=1000&q=85',
-  people:'https://images.unsplash.com/photo-1556740749-887f6717d7e4?w=1000&q=85',
-};
-export const categories:{name:Category;emoji:string;subtitle:string}[] = [
-  {name:'Atizana',emoji:'🧺',subtitle:'Fèt ak lanmou'},
-  {name:'Manje & Bwason',emoji:'🍯',subtitle:'Gou peyi a'},
-  {name:'Bote & Swen',emoji:'🌿',subtitle:'Natirèl & lokal'},
-  {name:'Mòd & Akseswa',emoji:'👒',subtitle:'Style ayisyen'},
-  {name:'Lakay & Dekorasyon',emoji:'🏺',subtitle:'Bèl lakay'},
-  {name:'Agrikilti',emoji:'🥑',subtitle:'Dirèk nan jaden'},
+import agriculture from "../assets/agriculture.webp";
+import fashion from "../assets/fashion.webp";
+import services from "../assets/services.webp";
+import crafts from "../assets/crafts.webp";
+import beauty from "../assets/beauty.webp";
+import food from "../assets/food.webp";
+import coffee from "../assets/coffee.webp";
+import bag from "../assets/bag.webp";
+import shirt from "../assets/shirt.webp";
+import mango from "../assets/mango.webp";
+import type { Category, Product, Vendor } from "../types";
+
+export const categories: Category[] = [
+  { id: "agriculture", title: "Agrikilti / Pwodwi Lokal", detail: "Fwi, legim ak rekòt", image: agriculture, color: "#1aa451" },
+  { id: "commerce", title: "Komès", detail: "Rad, boutik ak lavant", image: fashion, color: "#f58219" },
+  { id: "services", title: "Sèvis", detail: "Metye ak pwofesyonèl", image: services, color: "#1764c5" },
+  { id: "crafts", title: "Atizana", detail: "Kreyasyon fèt alamen", image: crafts, color: "#853bd2" },
+  { id: "beauty", title: "Bote & Swen", detail: "Swen, cheve ak kosmetik", image: beauty, color: "#e84b8f" },
+  { id: "food", title: "Manje & Pwodui Lakay", detail: "Manje, konfiti ak kafe", image: food, color: "#e74a31" },
 ];
-export const sellers:Seller[] = [
-  {id:'s1',name:'Atelye Solèy',location:'Pòtoprens',avatar:'AS',cover:'https://images.unsplash.com/photo-1493106641515-6b5631de4bb9?w=1200&q=80',description:'Yon ti atelye k ap kreye bèl atizana ak materyèl lokal, ak anpil pasyon.',verified:true,joined:'2025'},
-  {id:'s2',name:'Dousè Lakay',location:'Jakmèl',avatar:'DL',cover:'https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=1200&q=80',description:'Nou mete gou ak tradisyon Ayiti nan chak pwodwi nou prepare.',verified:true,joined:'2025'},
-  {id:'s3',name:'Rasin Natirèl',location:'Okap',avatar:'RN',cover:'https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?w=1200&q=80',description:'Pwodwi swen natirèl, enspire pa plant ak konesans tradisyonèl yo.',verified:true,joined:'2026'},
-  {id:'s4',name:'Kreyasyon Lakay',location:'Okay',avatar:'KL',cover:'https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=1200&q=80',description:'Akseswa ak atik alamòd ki mete kreyativite ayisyen devan.',verified:false,joined:'2026'},
-  {id:'s5',name:'Jaden Vèt',location:'Sen Mak',avatar:'JV',cover:'https://images.unsplash.com/photo-1542838132-92c53300491e?w=1200&q=80',description:'Bon pwodwi tè nou an, dirèk nan men kiltivatè yo.',verified:true,joined:'2026'},
+
+// These are fictional sample storefronts. Numbers intentionally blank until real vendors provide them.
+export const starterVendors: Vendor[] = [
+  { id: "jaden-lakay", name: "Jaden Lakay", category: "agriculture", location: "Petyonvil, Lwès", description: "Fwi, legim ak pwodwi agrikòl fre, dirèk nan jaden nou.", phone: "", avatar: agriculture, cover: agriculture, hours: "Lendi–Samdi", isDemo: true },
+  { id: "men-kreyatif", name: "Men Kreyatif", category: "crafts", location: "Jakmèl, Sidès", description: "Atizana ayisyen, sak, panyen ak kreyasyon ki fèt alamen.", phone: "", avatar: bag, cover: crafts, isDemo: true },
+  { id: "moda-lakay", name: "Moda Lakay", category: "commerce", location: "Kap Ayisyen, Nò", description: "Rad ak akseswa pou mete koulè Ayiti nan lavi w.", phone: "", avatar: shirt, cover: fashion, isDemo: true },
+  { id: "bèl-po", name: "Bèl Po", category: "beauty", location: "Dèlma, Lwès", description: "Pwodwi swen natirèl pou po, cheve ak byennèt.", phone: "", avatar: beauty, cover: beauty, isDemo: true },
+  { id: "kafe-lakay", name: "Kafe Lakay", category: "food", location: "Jakmèl, Sidès", description: "Kafe natif ak pwodwi lokal ki pote bon gou lakay.", phone: "", avatar: coffee, cover: food, isDemo: true },
+  { id: "nexa-studio", name: "Nexa Studio", category: "services", location: "Pòtoprens, Lwès", description: "Sèvis kreyatif ak solisyon dijital pou antreprenè.", phone: "", avatar: services, cover: services, isDemo: true },
 ];
-export const products:Product[] = [
-  {id:'p1',name:'Panye atizanal an pay',category:'Atizana',price:38,image:'https://images.unsplash.com/photo-1594224457860-23bdb45f8e3d?w=900&q=85',sellerId:'s1',location:'Pòtoprens',description:'Panye fèt alamen ak yon bèl konsepsyon natirèl. Yon bon chwa pou kado oswa dekorasyon.',featured:true,rating:4.9,reviews:24},
-  {id:'p2',name:'Chokola peyi tradisyonèl',category:'Manje & Bwason',price:16,image:'https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=900&q=85',sellerId:'s2',location:'Jakmèl',description:'Yon gou tradisyonèl pou moun ki renmen bon chokola peyi.',featured:true,new:true,rating:4.8,reviews:39},
-  {id:'p3',name:'Lwil maskriti natirèl',category:'Bote & Swen',price:22,image:'https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?w=900&q=85',sellerId:'s3',location:'Okap',description:'Lwil natirèl pou woutin swen cheve ak po.',featured:true,rating:4.9,reviews:16},
-  {id:'p4',name:'Sak men kreyasyon lokal',category:'Mòd & Akseswa',price:45,image:'https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=900&q=85',sellerId:'s4',location:'Okay',description:'Sak elegant pou chak jou, ak style pa nou.',featured:true,rating:4.7,reviews:12},
-  {id:'p5',name:'Vaz dekorasyon atizanal',category:'Lakay & Dekorasyon',price:34,image:'https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?w=900&q=85',sellerId:'s1',location:'Pòtoprens',description:'Yon bèl touche senp ak natirèl pou lakay ou.',rating:4.8,reviews:10},
-  {id:'p6',name:'Siwo myèl natirèl',category:'Manje & Bwason',price:19,image:'https://images.unsplash.com/photo-1471943311424-646960669fbc?w=900&q=85',sellerId:'s5',location:'Sen Mak',description:'Siwo myèl lokal, bon pou bwason ak manje.',new:true,rating:4.9,reviews:21},
-  {id:'p7',name:'Savon fèy ak plant',category:'Bote & Swen',price:12,image:'https://images.unsplash.com/photo-1603006905003-be475563bc59?w=900&q=85',sellerId:'s3',location:'Okap',description:'Savon atizanal pou swen chak jou.',rating:4.6,reviews:8},
-  {id:'p8',name:'Kafe lokal griye',category:'Agrikilti',price:24,image:'https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=900&q=85',sellerId:'s5',location:'Sen Mak',description:'Kafe ak bon sant, enspire pa richès tè Ayiti.',new:true,rating:4.9,reviews:32},
+
+export const starterProducts: Product[] = [
+  { id: "kafe-001", name: "Kafe Ayisyen 100% Natif", price: 12, category: "food", vendorId: "kafe-lakay", description: "Kafe ayisyen ak bon sant, ideyal pou chak maten.", images: [coffee], badge: "Pi popilè", createdAt: 1 },
+  { id: "sak-002", name: "Sak Atizana Ayisyen", price: 28, category: "crafts", vendorId: "men-kreyatif", description: "Sak kolore ki fèt alamen avèk anpil swen.", images: [bag], badge: "Fèt alamen", createdAt: 2 },
+  { id: "chemiz-003", name: "Chemiz Ayisyen Brode", price: 35, category: "commerce", vendorId: "moda-lakay", description: "Chemiz brode ki pote élégans ak fyète lokal.", images: [shirt], createdAt: 3 },
+  { id: "konfiti-004", name: "Konfiti Mango Lakay", price: 7.5, category: "food", vendorId: "kafe-lakay", description: "Konfiti mango pou manje ak pen, kasav, oswa kòm kado.", images: [mango], badge: "Lokal", createdAt: 4 },
+  { id: "panye-005", name: "Panye Fwi & Legim Fre", price: 19, category: "agriculture", vendorId: "jaden-lakay", description: "Yon bèl seleksyon fwi ak legim sezon an.", images: [agriculture], createdAt: 5 },
+  { id: "swen-006", name: "Set Swen Natirèl", price: 22, category: "beauty", vendorId: "bèl-po", description: "Pwodwi swen po ak cheve nan yon sèl set.", images: [beauty], createdAt: 6 },
+  { id: "service-007", name: "Konsepsyon Logo Biznis", price: 45, category: "services", vendorId: "nexa-studio", description: "Sèvis konsepsyon vizyèl pou pwojè w.", images: [services], createdAt: 7 },
 ];
+
+export function categoryTitle(id: string): string {
+  return categories.find((category) => category.id === id)?.title ?? "Lòt";
+}
